@@ -86,6 +86,7 @@ public struct KeyBinding: Codable, Equatable, Hashable, Sendable {
 /// the annotation overlay is active.
 public enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendable {
     case toggleAnnotationMode
+    case toggleToolbar
     case exitAnnotationMode
 
     case toolPen
@@ -120,6 +121,7 @@ public enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendabl
     public var title: String {
         switch self {
         case .toggleAnnotationMode: return "切换标注模式"
+        case .toggleToolbar: return "显示/隐藏工具栏"
         case .exitAnnotationMode: return "退出标注模式"
         case .toolPen: return "画笔"
         case .toolHighlighter: return "荧光笔"
@@ -147,6 +149,8 @@ public enum ShortcutAction: String, CaseIterable, Codable, Identifiable, Sendabl
         switch self {
         case .toggleAnnotationMode:
             return KeyBinding(keyCode: 18, modifiers: UInt32(cmdKey))   // ⌘1
+        case .toggleToolbar:
+            return KeyBinding(keyCode: 19, modifiers: UInt32(cmdKey))   // ⌘2
         case .exitAnnotationMode:
             return KeyBinding(keyCode: 53, modifiers: 0)               // Esc
         case .toolPen:

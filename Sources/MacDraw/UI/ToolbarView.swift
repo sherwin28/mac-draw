@@ -84,6 +84,7 @@ struct ToolbarView: View {
                 ShortcutHint(key: "⌃滚轮", label: "粗细")
                 ShortcutHint(key: preferences.binding(for: .undo)?.displayString ?? "⌃Z", label: "撤销")
                 ShortcutHint(key: preferences.binding(for: .clearAll)?.displayString ?? "E", label: "清除")
+                ShortcutHint(key: preferences.binding(for: .toggleToolbar)?.displayString ?? "⌘2", label: "工具栏")
                 ShortcutHint(key: preferences.binding(for: .exitAnnotationMode)?.displayString ?? "Esc", label: "退出")
                 Spacer(minLength: 0)
                 Button(action: onSettings) {

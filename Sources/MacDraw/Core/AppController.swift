@@ -56,7 +56,9 @@ final class ToolbarBanner: ObservableObject {
 @MainActor
 final class AppController: ObservableObject {
     @Published var isAnnotationMode = false
-    @Published var showToolbar = true
+    /// Whether the floating toolbar is visible. Annotation works with the
+    /// toolbar hidden, so it starts hidden and is toggled with ⌘2.
+    @Published var showToolbar = false
 
     /// The banner state shown at the top of the toolbar.
     let banner = ToolbarBanner()
@@ -118,6 +120,7 @@ final class AppController: ObservableObject {
             document: document
         )
         handler.onExit = { [weak self] in self?.exitAnnotationMode() }
+        handler.onToggleToolbar = { [weak self] in self?.toggleToolbar() }
         return handler
     }()
 
@@ -340,11 +343,12 @@ final class AppController: ObservableObject {
         settings.tool = .pen
 
         createOverlayWindow()
-        createToolbarWindow()
 
         isAnnotationMode = true
         overlayWindow?.makeKeyAndOrderFront(nil)
-        toolbarWindow?.orderFrontRegardless()
+        if showToolbar {
+            showToolbarWindow()
+        }
         statusItem?.setActive(true)
 
         // The overlay is deliberately non-key, so in-app shortcuts need a
@@ -361,6 +365,26 @@ final class AppController: ObservableObject {
                 }
             }
             .store(in: &sessionCancellables)
+    }
+
+    /// Shows or hides the floating toolbar. Annotation keeps working while
+    /// the toolbar is hidden, so this is purely a convenience for users who
+    /// find the panel in the way.
+    func toggleToolbar() {
+        showToolbar.toggle()
+        if showToolbar {
+            showToolbarWindow()
+        } else {
+            toolbarWindow?.orderOut(nil)
+        }
+    }
+
+    /// Brings the toolbar window on screen, creating it on first use.
+    private func showToolbarWindow() {
+        if toolbarWindow == nil {
+            createToolbarWindow()
+        }
+        toolbarWindow?.orderFrontRegardless()
     }
 
     func exitAnnotationMode() {

@@ -16,6 +16,8 @@ final class ShortcutHandler {
     var onExit: (() -> Void)?
     /// Called when the user asks to save the annotations.
     var onSave: (() -> Void)?
+    /// Called when the user asks to show or hide the floating toolbar.
+    var onToggleToolbar: (() -> Void)?
 
     init(
         preferences: AppPreferences,
@@ -43,6 +45,9 @@ final class ShortcutHandler {
         switch action {
         case .toggleAnnotationMode, .exitAnnotationMode:
             onExit?()
+
+        case .toggleToolbar:
+            onToggleToolbar?()
 
         case .toolPen:
             settings.tool = .pen
